@@ -1,0 +1,1 @@
+tests/tests.rs Bazel-side integration test excluded: fd's TestEnv captures CARGO_BIN_EXE_fd as a compile-time runfiles-relative path and many helpers spawn the binary from temporary working directories; Cargo provides an absolute path, but Bazel does not yet.

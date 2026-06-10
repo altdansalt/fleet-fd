@@ -1,0 +1,71 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+load("@fd_crates//:defs.bzl", "aliases", "all_crate_deps")
+
+FD_RUNFILES_MANIFEST_DIR = "../+http_archive+fd_src"
+
+filegroup(
+    name = "tree",
+    srcs = glob(["**"]),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "tests_tree",
+    srcs = glob(["tests/**"]),
+    visibility = ["//visibility:public"],
+)
+
+exports_files([
+    "Cargo.lock",
+    "Cargo.toml",
+])
+
+filegroup(
+    name = "parity_fixture",
+    srcs = glob(["doc/fd.1", "contrib/completion/_fd", "src/**/*.rs"]),
+    visibility = ["//visibility:public"],
+)
+
+rust_binary(
+    name = "fd",
+    srcs = glob(["src/**/*.rs"]),
+    aliases = aliases(package_name = ""),
+    crate_name = "fd",
+    crate_root = "src/main.rs",
+    edition = "2024",
+    rustc_env = {
+        "CARGO_BIN_NAME": "fd",
+        "CARGO_PKG_NAME": "fd-find",
+        "CARGO_PKG_VERSION": "10.4.2",
+    },
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)
+
+rust_test(
+    name = "fd_bin_unit_test",
+    srcs = glob(["src/**/*.rs"]),
+    aliases = aliases(package_name = ""),
+    crate_name = "fd",
+    crate_root = "src/main.rs",
+    data = [":fd"],
+    edition = "2024",
+    rustc_env = {
+        "CARGO_BIN_EXE_fd": "$(rootpath :fd)",
+        "CARGO_BIN_NAME": "fd",
+        "CARGO_MANIFEST_DIR": FD_RUNFILES_MANIFEST_DIR,
+        "CARGO_PKG_NAME": "fd-find",
+        "CARGO_PKG_VERSION": "10.4.2",
+    },
+    visibility = ["//visibility:public"],
+    deps = all_crate_deps(
+        package_name = "",
+        normal_dev = True,
+    ) + all_crate_deps(
+        package_name = "",
+        normal = True,
+    ),
+)

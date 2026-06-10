@@ -1,0 +1,14 @@
+Project: fd
+Repository: https://github.com/sharkdp/fd
+Version: 10.4.2
+Source archive: https://github.com/sharkdp/fd/archive/refs/tags/v10.4.2.tar.gz
+Archive sha256: 3a7e027af8c8e91c196ac259c703d78cd55c364706ddafbc66d02c326e57a456
+Release published: 2026-03-10
+Date pinned: 2026-06-10
+License: MIT OR Apache-2.0
+
+Rationale:
+fd is a Rust/Cargo command-line tool with a real upstream `cargo test`
+suite and a release archive that includes Cargo.lock. It exercises the
+hello_build Cargo wrapper path with a modern edition-2024 crate and default
+optional features.

@@ -1,0 +1,4 @@
+{"label":"version","args":["--version"],"stdin":""}
+{"label":"exact manpage name","args":["--threads","1","--color","never","--hidden","--max-depth","1","--glob","fd.1","fd_src/doc"],"stdin":""}
+{"label":"exact source name","args":["--threads","1","--color","never","--case-sensitive","--max-depth","1","main.rs","fd_src/src"],"stdin":""}
+{"label":"type file extension","args":["--threads","1","--color","never","--max-depth","1","--type","file","--extension","rs","main","fd_src/src"],"stdin":""}
